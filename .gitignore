@@ -1,0 +1,6 @@
+# Build output
+/build/
+*.o
+*.elf
+*.uf2
+/firmware.map
