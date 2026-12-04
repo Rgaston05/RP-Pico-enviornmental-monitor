@@ -3,16 +3,20 @@
 	.thumb
 
 	.global main
+
 	.extern clock_init_125mhz
 	.extern reset_iobank0_pads
-	.extern test_function 
+	.extern envi_monitor_main
 	
 	.section .text.main, "ax", %progbits
 	.thumb_func
 main:
+@intialize system clock 
 	bl clock_init_125mhz
-	bl init_iobank0_pads
-	bl test_function 
+@Reset GPIO bank pads
+	bl reset_iobank0_pads
+@Start enviornmental monitoring application
+	bl envi_monitor_main
 	
 1:
 	b 1b
