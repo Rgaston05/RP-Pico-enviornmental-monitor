@@ -1,0 +1,15 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Arm Debugger Built-in Platform",
+            "type": "arm-debugger.configdb",
+            "request": "launch",
+            "cdbEntry": "Actions Semiconductor::ActDuino S500::Linux Kernel and/or Device Driver Debug::Linux Kernel Debug::Debug Cortex-A9_2::DSTREAM",
+            "connectionAddress": "<Enter address>"
+        }
+    ]
+}

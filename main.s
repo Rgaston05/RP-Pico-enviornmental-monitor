@@ -13,5 +13,6 @@ main:
 	bl clock_init_125mhz
 	bl init_iobank0_pads
 	bl test_function 
+	
 1:
 	b 1b

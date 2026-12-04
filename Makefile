@@ -1,6 +1,6 @@
 TARGET = firmware
 CPU = cortex-m0plus
-OBJS = boot2.o startup.o main.o init.o envi_monitor.o env_monitor.o lcd.o sensors.o
+OBJS =  /* main.o env_monitor.o */ boot2.o startup.o init.o envi_monitor.o lcd.o sensors.o i2c.o 
 
 all: $(TARGET).elf
 
