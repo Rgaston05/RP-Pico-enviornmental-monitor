@@ -28,8 +28,22 @@
 .thumb_func
 
 envi_monitor_main:
+@RELEASE PERIPHERALS FROM RESET 
+.equ RESET_CLR,             0x4000F000
+.equ RESET_DONE,        0x4000c008 
+.equ PERIPHERAL_RESET_MASK,   (1 << 5) | (1 << 8) | (1 << 3)
 
-    
+    ldr r0, =RESET_CLR
+    ldr r1, =PERIPHERAL_RESET_MASK 
+    str r1, [r0]                @clears ALL PERIPHERALS reset bit 
+    ldr r0, =RESET_DONE
+
+wait_PERIPHERALS_ready: 
+ldr r2, [r0]
+ands r2, r1
+cmp r2, r1
+bne wait_PERIPHERALS_ready 
+
 @ Initialize LCD
     bl lcd_init
 @ initalize BME280 
