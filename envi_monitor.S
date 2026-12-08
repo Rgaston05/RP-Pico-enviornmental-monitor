@@ -30,7 +30,7 @@
 envi_monitor_main:
 @RELEASE PERIPHERALS FROM RESET 
 .equ RESET_CLR,             0x4000F000
-.equ RESET_DONE,        0x4000c008 
+.equ RESET_DONE,            0x4000c008 
 .equ PERIPHERAL_RESET_MASK,   (1 << 5) | (1 << 8) | (1 << 3)
 
     ldr r0, =RESET_CLR
@@ -39,10 +39,36 @@ envi_monitor_main:
     ldr r0, =RESET_DONE
 
 wait_PERIPHERALS_ready: 
-ldr r2, [r0]
-ands r2, r1
-cmp r2, r1
-bne wait_PERIPHERALS_ready 
+    ldr r2, [r0]
+    ands r2, r1
+    cmp r2, r1
+    bne wait_PERIPHERALS_ready 
+
+@CONFIGURE GPIO4_CTRL & GPIO5_CTRL
+.equ GPIO4_CTRL,              0x40014024
+.equ GPIO5_CTRL,              0x4001402C
+.equ GPIO_CTRL_MASK,          (1 << 4) | (1 << 3 ) | (1 << 2) | (1 << 1) | (1 << 0)
+.equ GPIO_CTRL_I2C0,          0x03
+
+// for GPIO4 
+    ldr r0, =GPIO4_CTRL
+    ldr r1, =GPIO_CTRL_MASK
+    ldr r2, [r0]
+    bics r2, r1
+// assigning the I2C0 peripheral 
+    ldr r1, =GPIO_CTRL_I2C0
+    orrs r2, r1 
+    str r2, [r0]
+
+// for GPIO5 
+    ldr r0, =GPIO5_CTRL 
+    ldr r1, =GPIP_CTRL_MASK
+    ldr r2, [r0]
+    bics r2, r1
+// assigining the I2C0 peripheral
+    ldr r1, =GPIO_CTRL_I2C0
+    orrs r2, r1
+    str r2, [r0]
 
 @ Initialize LCD
     bl lcd_init
