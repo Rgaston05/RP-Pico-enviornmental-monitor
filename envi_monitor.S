@@ -97,6 +97,32 @@ wait_PERIPHERALS_ready:
     orrs r2, r1
     str r2, [r0]
 
+@CONFIGURING I2CO PERIPHERAL 
+.equ I2C0_PERIPHERAL,               0x40044000
+.equ IC_ENABLE,                     0x40044000 + 0x6c 
+.equ IC_ENABLE_STATUS,               0x40044000 + 0x9c
+.equ IC_CON,                        0x40044000 + 0x00
+.equ IC_SS_SCL_HCNT,                0x40044000 + 0x14 
+.equ IC_SS_SCL_LCNT,                0x40044000 + 0x18 
+.equ IC_TAR,                        0x40044000 + 0x04 
+.equ IC_DATA_CMD,                   0x40044000 + 0x10 
+.equ IC_STATUS,                     0x40044000 + 0x70 
+.equ I2C0_MASK,                     (1 << 0)
+
+//disabling the peripheral 
+    ldr r0, =IC_ENABLE 
+    ldr r1, =I2C0_MASK 
+    ldr r2,[r0]
+    bics r2, r1
+    str r2,[r0]
+
+    ldr r0, =IC_ENABLE_STATUS 
+
+    wait_I2CO_ready: 
+    ldr r2, [r0]
+    ands r2, r1
+    cmp  r2, #0
+    bne wait_I2C0_ready 
 
 @ Initialize LCD
     bl lcd_init
