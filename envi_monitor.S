@@ -62,13 +62,41 @@ wait_PERIPHERALS_ready:
 
 // for GPIO5 
     ldr r0, =GPIO5_CTRL 
-    ldr r1, =GPIP_CTRL_MASK
+    ldr r1, =GPIO_CTRL_MASK
     ldr r2, [r0]
     bics r2, r1
 // assigining the I2C0 peripheral
     ldr r1, =GPIO_CTRL_I2C0
     orrs r2, r1
     str r2, [r0]
+
+@CONFIGURE PADS_BANK0
+.equ GPIO4_PADS,            0x4001c14
+.equ GPIO5_PADS,            0x4001c18
+.equ GPIO_PADS_MASK,        (1 << 7) | (1 << 6) | (1 << 5) | (1 << 4) |(1 << 3) | (1 << 2) | (1 << 1) 
+
+.equ GPIO_PADS_CONFIG,       0x5A 
+
+//for GPIO4 
+    ldr r0, =GPIO4_PADS 
+    ldr r1, =GPIO_PADS_MASK 
+    ldr r2, [r0]
+    bics r2, r1
+//configuring bit field 
+    ldr r1, =GPIO_PADS_CONFIG
+    orrs r2, r1
+    str r2, [r0]
+
+//for GPIO5 
+    ldr r0, =GPIO5_PADS 
+    ldr r1, =GPIO_PADS_MASK 
+    ldr r2, [r0]
+    bics r2, r1 
+
+    ldr r1, =GPIO_PADS_CONFIG 
+    orrs r2, r1
+    str r2, [r0]
+
 
 @ Initialize LCD
     bl lcd_init
