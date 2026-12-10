@@ -80,8 +80,9 @@ wait_pll_sys_reset_done:
 
 	/* Power up PLL except post divider */
 	ldr r1, =PLL_SYS_PWR
-	ldr r0, =(PLL_PWR_PD | PLL_PWR_VCOPD)
-	mvns r0, r0
+	ldr r0, [r1]
+	ldr r2, =(PLL_PWR_PD | PLL_PWR_VCOPD)
+	bics r0, r2
 	str r0, [r1]
 
 wait_pll_lock:

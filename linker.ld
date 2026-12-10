@@ -26,15 +26,19 @@ SECTIONS
     __data_load_start = LOADADDR(.data);
 
     .data : {
+        . = ALIGN(4);
         __data_start = .;
         *(.data*)
+        . = ALIGN(4);
         __data_end = .;
     } > RAM AT > FLASH
 
     .bss : {
+        . = ALIGN(4);
         __bss_start = .;
         *(.bss*)
         *(COMMON)
+        . = ALIGN(4);
         __bss_end = .;
     } > RAM
 }

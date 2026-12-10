@@ -8,7 +8,7 @@
 
 .section .vectors, "a", %progbits
 .word __stack_top
-.word reset_handler + 1
+.word reset_handler
 
 .section .text.startup, "ax", %progbits
 .thumb_func
